@@ -1,11 +1,11 @@
-# Summary of Findings — Titanic EDA
+# Summary — First Machine Learning Classifier (Titanic)
 
-This exploratory analysis of the Titanic passenger dataset (891 rows) identifies three groups associated with a higher survival rate. All figures are computed from the cleaned dataset; the relationships described are associations, not causal claims.
+A Decision Tree classifier was trained to predict whether a Titanic passenger survived from their class, sex, age, and fare, then tested on unseen data (20% of 714 passengers with complete records).
 
-**Finding 1 — Sex was strongly associated with survival.** Female passengers survived at 74.20% (233 of 314), versus 18.89% for male passengers (109 of 577).
+**Results.** The depth-4 model achieved a test accuracy of **79.72%**, versus a baseline of **59.44%** (always predicting "did not survive", the most common outcome) — an improvement of **20.28 percentage points**. On the 143-passenger test set, the confusion matrix was: 72 true negatives (correctly predicted not to survive), 13 false positives, 16 false negatives, and 42 true positives (correctly predicted to survive). For the "survived" class, precision was **76.4%**, recall **72.4%**, and F1 **74%**.
 
-**Finding 2 — Passenger class was associated with survival.** First-class passengers survived at 62.96% (136 of 216), compared with 24.24% for third-class passengers (119 of 491).
+**Important features.** Sex was the strongest predictor (importance **0.5451**), followed by passenger class (**0.2350**), age (**0.1376**), and fare (**0.0824**). Being female was strongly associated with survival.
 
-**Finding 3 — Younger age was associated with survival.** Children aged 0–12 survived at 57.97% (40 of 69), while passengers aged 60 and over survived at 26.92% (7 of 26).
+**Overfitting.** Test accuracy peaked at **max_depth = 3 (81.12%)**; deeper trees kept raising training accuracy (to ~96.9% at depth 12) while test accuracy fell, showing they memorised noise rather than learning general patterns.
 
-**Cleaning choices.** Age (19.9% missing) was filled with the median within each Pclass × Sex group; Embarked (2 missing) was filled with its mode, Southampton; Cabin (77.1% missing) was converted into a HasCabin flag rather than dropped; no duplicate rows were found, so none were removed. Correlation is not causation.
+**Limitation.** Only four features were used, 177 rows (~19.9%) with missing age were dropped, and a single train/test split gives a noisy estimate on this small dataset. The model finds associations, not causes.
