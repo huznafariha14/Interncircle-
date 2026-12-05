@@ -1,54 +1,39 @@
-# Data Visualization with Matplotlib & Seaborn — Titanic
+# Customer Churn / Sales Trend Analysis
 
-A set of clear, honest charts built from the Titanic passenger dataset (891 rows), created as a companion to the Titanic EDA project. Every chart states its finding in the title, starts bar y-axes at zero, carries a one-line takeaway with real numbers, and is saved as a PNG at 150 DPI.
+Analyse a simulated e-commerce sales dataset to find revenue trends, best-performing categories, and the most valuable customers, then recommend actions supported by the numbers.
 
 ## Deliverables
 
-- `dataviz.ipynb` — executed Jupyter notebook (all code cells have visible outputs)
-- `charts/` — 10 PNG charts (dpi=150)
-- `takeaways.md` — one-line takeaway per chart with real numbers
-- `README.md` — this file
+| File | Description |
+|------|-------------|
+| `sales_analysis.ipynb` | Executed Jupyter notebook (all code cells have visible outputs) |
+| `sales_data.csv` | Generated simulated dataset (5,000 orders, 745 customers) |
+| `business_brief.md` | One-page business brief (~300–400 words) |
+| `business_brief.pdf` | Same brief exported to PDF (exactly one page) |
+| `data_note.md` | Note that data is simulated, not public or real, with method and seed |
+| `charts/` | 6 PNG charts (dpi=150) |
+| `README.md` | This file |
 
 ## How to run
 
-1. Open `dataviz.ipynb` in Jupyter, JupyterLab, VS Code, or Google Colab.
+1. Open `sales_analysis.ipynb` in Jupyter, JupyterLab, VS Code, or Google Colab.
 2. Restart the kernel and run all cells top-to-bottom.
-   - Equivalent CLI: `python -m nbconvert --to notebook --execute --inplace dataviz.ipynb`
-3. The notebook loads the Titanic dataset (seaborn, with the public CSV as fallback), cleans missing values sensibly, and regenerates the `charts/` PNGs.
+   - CLI equivalent: `python -m nbconvert --to notebook --execute --inplace sales_analysis.ipynb`
+3. The notebook reads `sales_data.csv`, cleans it, engineers features, runs the analysis, and writes the charts to `charts/`.
 
-No installation beyond the standard stack is required: `pandas`, `numpy`, `seaborn`, `matplotlib`.
+## Requirements
 
-## Cleaning choices (stated in the notebook)
+`pandas`, `numpy`, `seaborn`, `matplotlib`. The notebook sets `np.random.seed(42)` for reproducibility.
 
-- **Age** (~19.9% missing): filled with the median within each Pclass × Sex group; no rows dropped.
-- **Embarked** (2 missing): filled with the mode (Southampton); no rows dropped.
-- **Cabin/Deck** (~77% missing): not used in plots; left as-is; no rows dropped.
-- No rows are dropped blindly; all 891 rows are retained.
+## Data note
 
-## Charts (10 total)
+The dataset is **SIMULATED** with `np.random.seed(42)`. It contains **no real customers or transactions**. See `data_note.md` for the full generation method and assumptions. All figures come from this simulated dataset and should be validated with real data before acting.
 
-| # | File | Type |
-|---|------|------|
-| 1 | `charts/01_age_histogram.png` | Histogram of Age with KDE overlay |
-| 2 | `charts/02_fare_histogram.png` | Histogram of Fare (log x-axis, right-skewed) |
-| 3 | `charts/03_age_box_by_pclass.png` | Box plot of Age by Pclass |
-| 4 | `charts/04_fare_box_by_pclass.png` | Box plot of Fare by Pclass (log y-axis) |
-| 5 | `charts/05_age_vs_fare_scatter.png` | Scatter plot of Age vs Fare, coloured by Survived |
-| 6 | `charts/06_survival_by_sex.png` | Bar chart of survival rate by Sex (zero baseline) |
-| 7 | `charts/07_survival_by_pclass_sex.png` | Grouped bar chart of survival rate by Pclass × Sex (zero baseline) |
-| 8 | `charts/08_correlation_heatmap.png` | Correlation heatmap of numeric columns (coolwarm, centred at 0) |
-| 9 | `charts/09_embarked_count.png` | Count plot of Embarked |
-| 10 | `charts/10_age_violin_by_survived.png` | Violin plot of Age by survival outcome |
+## Charts (6)
 
-## Design notes
-
-- Custom colour-blind-friendly palette (`Survived` = blue `#4C72B0`, `Did not survive` = orange `#DD8452`), applied across charts.
-- Theme: `sns.set_theme(style="whitegrid", context="notebook")`.
-- Every figure uses `plt.tight_layout()` and `plt.savefig(..., bbox_inches="tight", dpi=150)` before `plt.show()`.
-- No 3D charts, no pie charts, no misleading red/green-only encodings.
-
-## Limitations
-
-- Correlations are associations, not causes; wording uses "was associated with", never "caused".
-- Data come from a single historical event (891 passengers) and may not generalise.
-- Fare and Age are right-skewed; log scales are used where noted.
+1. `charts/01_monthly_revenue.png` — Monthly revenue line with 3-month rolling average
+2. `charts/02_revenue_by_category.png` — Revenue by category (bar)
+3. `charts/03_category_quarter_heatmap.png` — Revenue by category × quarter (heatmap)
+4. `charts/04_pareto_curve.png` — Pareto curve: cumulative revenue vs % of customers (80% line)
+5. `charts/05_revenue_by_segment.png` — Revenue by customer segment (bar)
+6. `charts/06_churn_by_segment.png` — Churn rate by customer segment (bar)
